@@ -29,3 +29,23 @@ Suka Sorter adalah permainan web edukasi berbasis React, TypeScript, dan Vite ya
    npm run dev
    ```
    Aplikasi akan berjalan pada port default: `http://localhost:3000`.
+
+## Embed di Aplikasi Buku
+
+Simulasi bisa dimuat lewat `<iframe>` di dalam modal/dialog aplikasi host. Tombol **X** di pojok kanan atas halaman utama mengirim pesan ke window parent:
+
+```js
+{ type: 'close', source: 'pemilah-sampah' }
+```
+
+Host cukup mendengarkan pesan tersebut lalu menutup modal-nya:
+
+```js
+window.addEventListener('message', (event) => {
+  if (event.data?.type === 'close') {
+    closeSimulationModal(); // fungsi penutup modal milik host
+  }
+});
+```
+
+Jika simulasi dibuka langsung (bukan iframe), tombol X mencoba `window.close()`, yang hanya berhasil bila tab dibuka lewat `window.open`.

@@ -5,7 +5,8 @@
 
 import React from 'react';
 import { GameLevel, LevelHighScore } from '../../types';
-import { ChevronRight, Volume2, VolumeX } from 'lucide-react';
+import { ChevronRight, Volume2, VolumeX, X } from 'lucide-react';
+import { requestCloseSimulation } from '@/src/utils/embed';
 import logoPusbuk from '@/assets/logo-jenama.webp?v2';
 import bgBackground from '@/assets/background.webp';
 import ObjectivesModal from './ObjectivesModal';
@@ -110,6 +111,15 @@ export default function Dashboard({
           ) : (
             <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 md:w-5.5 md:h-5.5 text-indigo-600" />
           )}
+        </button>
+        <button
+          type="button"
+          onClick={() => void requestCloseSimulation()}
+          className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 bg-white/80 backdrop-blur-md border border-[#EED4B7] rounded-xl sm:rounded-2xl flex items-center justify-center text-stone-600 hover:text-rose-500 hover:bg-white hover:border-rose-300 hover:shadow-lg transition-all duration-300 active:scale-90 cursor-pointer group"
+          title="Tutup Simulasi"
+          aria-label="Tutup Simulasi"
+        >
+          <X className="w-4 h-4 sm:w-5 sm:h-5 md:w-5.5 md:h-5.5" />
         </button>
       </div>
 

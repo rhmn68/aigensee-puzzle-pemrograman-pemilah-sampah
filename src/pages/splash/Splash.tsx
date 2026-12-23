@@ -4,7 +4,8 @@
  */
 
 import React from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX, X } from 'lucide-react';
+import { requestCloseSimulation } from '@/src/utils/embed';
 import logoPusbuk from '@/assets/logo-jenama.webp?v2';
 import bgBackground from '@/assets/background.webp';
 import imgTitleTop from '@/assets/title-top.webp';
@@ -43,6 +44,15 @@ export default function Splash({ onStart, isMuted, onToggleMute }: SplashProps) 
           title={isMuted ? 'Nyalakan Audio' : 'Matikan Audio'}
         >
           {isMuted ? <VolumeX className="w-4 h-4 text-rose-500" /> : <Volume2 className="w-4 h-4 text-indigo-600" />}
+        </button>
+        <button
+          type="button"
+          onClick={() => void requestCloseSimulation()}
+          className="p-2.5 rounded-xl border border-[#EED4B7] bg-white/90 hover:bg-white text-stone-600 hover:text-rose-500 transition-all cursor-pointer shadow-md"
+          title="Tutup Simulasi"
+          aria-label="Tutup Simulasi"
+        >
+          <X className="w-4 h-4" />
         </button>
       </div>
 
